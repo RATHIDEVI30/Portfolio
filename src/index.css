@@ -1,0 +1,143 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@450;500;600&display=swap');
+
+@import "tailwindcss";
+
+@theme {
+  --color-darkBg: #0a0a0f;
+  --color-darkCard: #12121a;
+  --color-darkBorder: #1e1e2a;
+  --color-lightBg: #f8fafc;
+  --color-lightCard: #ffffff;
+  
+  --font-sans: 'Inter', -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --shadow-glow: 0 0 24px rgba(139, 92, 246, 0.08);
+  --shadow-glow-teal: 0 0 24px rgba(20, 184, 166, 0.08);
+}
+
+@utility glass {
+  background: rgba(18, 18, 26, 0.72);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.2);
+}
+
+.light .glass {
+  background: rgba(255, 255, 255, 0.82);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+}
+
+@utility text-gradient {
+  background-image: linear-gradient(135deg, #a78bfa 0%, #2dd4bf 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.light .text-gradient {
+  background-image: linear-gradient(135deg, #7c3aed 0%, #0d9488 100%);
+}
+
+@utility section-title {
+  font-size: clamp(1.875rem, 4vw, 2.25rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #f1f5f9;
+}
+
+.light .section-title {
+  color: #1e293b;
+}
+
+@utility section-accent {
+  height: 3px;
+  width: 3rem;
+  border-radius: 9999px;
+  background: linear-gradient(to right, #8b5cf6, #14b8a6);
+  margin-inline: auto;
+  margin-top: 0.5rem;
+}
+
+@utility no-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    font-family: var(--font-sans);
+    transition-property: color, background-color, border-color;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 300ms;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  .dark body {
+    background-color: var(--color-darkBg);
+    color: #e2e8f0;
+  }
+  .light body {
+    background-color: var(--color-lightBg);
+    color: #1e293b;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom scrollbar matching dark/light themes */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background-color: #050508;
+}
+
+.light ::-webkit-scrollbar-track {
+  background-color: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: #1e1e2f;
+  border-radius: 9999px;
+  border: 2px solid #050508;
+}
+
+.light ::-webkit-scrollbar-thumb {
+  background-color: #cbd5e1;
+  border: 2px solid #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: #2e2e4f;
+}
+
+.light ::-webkit-scrollbar-thumb:hover {
+  background-color: #94a3b8;
+}
+
+@keyframes role-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.role-fade-in {
+  animation: role-fade-in 0.35s ease-out;
+}
